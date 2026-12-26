@@ -18,6 +18,16 @@ async function lookupFlight(request, env) {
     const response = await fetch(api, { headers: { Accept: 'application/json' } });
     const payload = await response.json();
     if (!response.ok || payload.error) {
+      const code = payload.error?.code || '';
+      if (response.status === 403 || code === 'function_access_restricted') {
+        return Response.json({ error: '這個航班日期可能需要歷史航班方案。你可以先把路線填成 TPE → NRT 這種格式，照樣能畫到地球上。' }, { status: 422 });
+      }
+      if (code.includes('usage_limit')) {
+        return Response.json({ error: 'Aviationstack 本月查詢次數已用完；可以先手動填路線。' }, { status: 429 });
+      }
+      if (code.includes('access_key') || code.includes('api_key')) {
+        return Response.json({ error: 'Aviationstack API key 無法使用，請確認 Cloudflare 的加密變數設定。' }, { status: 503 });
+      }
       return Response.json({ error: payload.error?.message || '航班資料服務暫時無法回應。' }, { status: 502 });
     }
     const flight = payload.data?.[0];

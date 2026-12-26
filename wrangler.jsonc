@@ -1,5 +1,5 @@
 {
-  "name": "farjourney-travel-log",
+  "name": "vacation-record",
   "main": "worker.js",
   "compatibility_date": "2026-12-26",
   "assets": {
