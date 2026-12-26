@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f7f2" />
+  <meta name="theme-color" content="#050b13" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -15,16 +15,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="brand" href="#top"><span class="brand-mark">✳</span><span>遠行手帖<small>MY TRAVEL LOG</small></span></a>
-    <div class="side-label">旅程空間</div>
-    <nav><a class="active" href="#top"><span>⌂</span> 總覽</a><a href="#journeys"><span>▤</span> 我的旅程</a><a href="#stats"><span>◷</span> 足跡統計</a></nav>
-    <div class="side-note"><div class="note-icon">✈</div><b>每一段路，都值得留下</b><p>把飛行、鐵道和沿途的風景，收進自己的旅行手帖。</p></div>
-    <div class="profile"><div class="avatar">旅</div><div><b>我的旅行手帖</b><small>私人收藏</small></div><span class="dots">···</span></div>
-  </aside>
   <main id="top">
-    <header class="topbar"><div class="mobile-brand">✳ 遠行手帖</div><div class="top-right"><span class="today" id="today"></span><button class="primary" id="addTop">＋ 新增旅程</button></div></header>
-  <section class="welcome"><canvas id="globeCanvas" aria-hidden="true"></canvas><div class="hero-grain"></div><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> MY TRAVEL JOURNAL</div><h1>下一站，<br><em>出發。</em></h1><p>把每趟旅行和搭過的飛機、列車，<br>好好收進自己的旅程裡。</p><button class="hero-cta" id="heroAdd"><span>＋</span> 新增旅程 <i>↗</i></button></div><div class="globe-readout"><span class="readout-dot"></span><span id="routeStatus">地球航線</span><b id="readoutFlight">還沒有航班</b></div><div class="globe-caption">你的飛行航線會出現在這裡</div></section>
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">✳</span><span>遠行手帖<small>MY TRAVEL LOG</small></span></a><div class="top-right"><span class="today" id="today"></span><button class="primary" id="addTop">＋ 新增旅程</button></div></header>
+    <section class="welcome"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL ATLAS</div><h1>旅程，從地球開始。</h1><p>去程、回程和沿途的城市，都留在同一顆地球上。</p></div><div class="earth-wrap"><div class="earth-glow"></div><canvas id="globeCanvas" aria-label="NASA 衛星影像製作的旋轉地球"></canvas><canvas id="routeCanvas" aria-hidden="true"></canvas></div><div class="globe-readout"><span class="readout-dot"></span><span id="routeStatus">地球航線</span><b id="readoutFlight">還沒有航線</b></div><div class="globe-caption">NASA Blue Marble · 地球衛星影像</div></section>
     <section class="stats simple-stats" id="stats"><article class="stat-card"><div class="stat-icon peach">✈</div><div><div class="stat-label">我的旅程</div><strong id="tripCount">0 <small>趟</small></strong></div></article><article class="stat-card"><div class="stat-icon green">⌁</div><div><div class="stat-label">地球上的航線</div><strong id="flightCount">0 <small>條</small></strong></div></article></section>
     <section class="journeys-section" id="journeys"><div class="section-heading"><div><div class="eyebrow">THE TRAVEL DIARY</div><h2>我的旅程 <span id="journeyTotal">0</span></h2></div><button class="text-button" id="addInline">＋ 記錄一趟旅行</button></div>
       <div class="filters"><button class="filter active" data-filter="all">全部旅程 <span id="allCount">0</span></button><button class="filter" data-filter="Japan">日本</button><button class="filter" data-filter="Taiwan">台灣</button><button class="filter" data-filter="other">其他</button><div class="sort-label">最近旅程 <span>⌄</span></div></div>
