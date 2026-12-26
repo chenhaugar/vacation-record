@@ -4,7 +4,6 @@ async function lookupFlight(request, env) {
 
   const url = new URL(request.url);
   const number = (url.searchParams.get('number') || '').toUpperCase().replace(/\s+/g, '');
-  const date = url.searchParams.get('date') || '';
   if (!/^[A-Z0-9]{2,3}\d{1,4}$/.test(number)) {
     return Response.json({ error: '請輸入有效航班號，例如 BR198 或 JL802。' }, { status: 400 });
   }
@@ -12,15 +11,14 @@ async function lookupFlight(request, env) {
   const api = new URL('https://api.aviationstack.com/v1/flights');
   api.searchParams.set('access_key', key);
   api.searchParams.set('flight_iata', number);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) api.searchParams.set('flight_date', date);
 
   try {
     const response = await fetch(api, { headers: { Accept: 'application/json' } });
     const payload = await response.json();
     if (!response.ok || payload.error) {
       const code = payload.error?.code || '';
-      if (response.status === 403 || code === 'function_access_restricted') {
-        return Response.json({ error: '這個航班日期可能需要歷史航班方案。你可以先把路線填成 TPE → NRT 這種格式，照樣能畫到地球上。' }, { status: 422 });
+      if (code === 'function_access_restricted') {
+        return Response.json({ error: '這項航班查詢需要 Aviationstack 方案支援。你可以先把路線填成 TPE → NRT 這種格式，照樣能畫到地球上。' }, { status: 422 });
       }
       if (code.includes('usage_limit')) {
         return Response.json({ error: 'Aviationstack 本月查詢次數已用完；可以先手動填路線。' }, { status: 429 });
@@ -38,6 +36,7 @@ async function lookupFlight(request, env) {
     const live = flight.live || null;
     return Response.json({
       flightNumber: flight.flight?.iata || number,
+      flightDate: flight.flight_date || '',
       airline: flight.airline?.name || '',
       status: flight.flight_status || '',
       departure: { name: departure.airport || '', iata: departure.iata || '', icao: departure.icao || '', scheduled: departure.scheduled || '' },
