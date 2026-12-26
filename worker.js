@@ -29,7 +29,7 @@ async function lookupFlight(request, env) {
       return Response.json({ error: payload.error?.message || '航班資料服務暫時無法回應。' }, { status: 502 });
     }
     const flight = payload.data?.[0];
-    if (!flight) return Response.json({ error: '目前找不到這個航班。請確認航班號和出發日期。' }, { status: 404 });
+    if (!flight) return Response.json({ error: '目前查不到這個航班號。可以先手動填寫起飛和抵達機場。' }, { status: 404 });
 
     const departure = flight.departure || {};
     const arrival = flight.arrival || {};
