@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="遠行手帖" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>遠行手帖｜我的旅程紀錄</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">✳</span><span>遠行手帖<small>MY TRAVEL LOG</small></span></a>
+    <div class="side-label">旅程空間</div>
+    <nav><a class="active" href="#top"><span>⌂</span> 總覽</a><a href="#journeys"><span>▤</span> 我的旅程</a><a href="#stats"><span>◷</span> 足跡統計</a></nav>
+    <div class="side-note"><div class="note-icon">✈</div><b>每一段路，都值得留下</b><p>把飛行、鐵道和沿途的風景，收進自己的旅行手帖。</p></div>
+    <div class="profile"><div class="avatar">旅</div><div><b>我的旅行手帖</b><small>私人收藏</small></div><span class="dots">···</span></div>
+  </aside>
+  <main id="top">
+    <header class="topbar"><div class="mobile-brand">✳ 遠行手帖</div><div class="top-right"><span class="today" id="today"></span><button class="primary" id="addTop">＋ 新增旅程</button></div></header>
+  <section class="welcome"><canvas id="globeCanvas" aria-hidden="true"></canvas><div class="hero-grain"></div><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> MY TRAVEL JOURNAL</div><h1>下一站，<br><em>出發。</em></h1><p>把每趟旅行和搭過的飛機、列車，<br>好好收進自己的旅程裡。</p><button class="hero-cta" id="heroAdd"><span>＋</span> 新增旅程 <i>↗</i></button></div><div class="globe-readout"><span class="readout-dot"></span><span id="routeStatus">地球航線</span><b id="readoutFlight">還沒有航班</b></div><div class="globe-caption">你的飛行航線會出現在這裡</div></section>
+    <section class="stats simple-stats" id="stats"><article class="stat-card"><div class="stat-icon peach">✈</div><div><div class="stat-label">我的旅程</div><strong id="tripCount">0 <small>趟</small></strong></div></article><article class="stat-card"><div class="stat-icon green">⌁</div><div><div class="stat-label">地球上的航線</div><strong id="flightCount">0 <small>條</small></strong></div></article></section>
+    <section class="journeys-section" id="journeys"><div class="section-heading"><div><div class="eyebrow">THE TRAVEL DIARY</div><h2>我的旅程 <span id="journeyTotal">0</span></h2></div><button class="text-button" id="addInline">＋ 記錄一趟旅行</button></div>
+      <div class="filters"><button class="filter active" data-filter="all">全部旅程 <span id="allCount">0</span></button><button class="filter" data-filter="Japan">日本</button><button class="filter" data-filter="Taiwan">台灣</button><button class="filter" data-filter="other">其他</button><div class="sort-label">最近旅程 <span>⌄</span></div></div>
+      <div id="tripList" class="trip-list"></div>
+      <div class="empty-state" id="emptyState"><div class="empty-art">✈</div><h3>第一趟旅行，從這裡開始</h3><p>新增旅程，記下目的地和搭乘的交通工具。</p><button class="primary" id="emptyAdd">＋ 新增第一趟旅程</button></div>
+    </section>
+    <footer>把沿途風景，留在自己的手帖裡 <span>✳</span></footer>
+  </main>
+  <dialog id="tripDialog"><form method="dialog" id="tripForm"><div class="modal-head"><div><div class="eyebrow">NEW MEMORY</div><h2>新增旅程</h2></div><button class="close" value="cancel" aria-label="關閉">×</button></div><div class="form-grid"><label class="wide">這趟旅行叫什麼？<input name="name" placeholder="例如：東京春日散步" required maxlength="50" /></label><label>國家<select name="country"><option value="Japan">🇯🇵 日本</option><option value="Taiwan">🇹🇼 台灣</option><option value="Korea">🇰🇷 韓國</option><option value="other">其他</option></select></label><label>城市<input name="cities" placeholder="東京、大阪" required /></label><label>出發日<input type="date" name="start" required /></label><label>回程日<input type="date" name="end" required /></label><label class="wide">航班號（可稍後再查）<div class="flight-lookup"><input name="flightNumber" id="flightNumber" placeholder="例如 BR198、JL802" autocomplete="off" /><button type="button" class="lookup-button" id="lookupFlight">自動查詢</button></div><span class="flight-hint">先記下航班號也可以；航線可填在下方。</span><div class="flight-preview" id="flightPreview" hidden></div></label><label>航班／路線<input name="route" placeholder="例如 TPE → NRT" /></label><label>交通方式<input name="transport" placeholder="飛機、新幹線、JR" required /></label><details class="wide extra-fields"><summary>加一句旅行備忘</summary><textarea name="memo" rows="2" placeholder="想留下的話⋯⋯"></textarea></details></div><div class="modal-actions"><button class="secondary" value="cancel">取消</button><button class="primary" id="saveTrip" value="default">保存旅程</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "遠行手帖｜我的旅程紀錄",
+  "short_name": "遠行手帖",
+  "description": "收藏每一趟旅行、航班與鐵道足跡。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#f6f7f2",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
